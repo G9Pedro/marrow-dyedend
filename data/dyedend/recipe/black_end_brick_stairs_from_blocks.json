@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "dyedend:black_end_stone_bricks"
+  },
+  "pattern": [
+    "b  ",
+    "bb ",
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:black_end_stone_brick_stairs",
+    "count": 4
+  },
+  "show_notification": true
+}

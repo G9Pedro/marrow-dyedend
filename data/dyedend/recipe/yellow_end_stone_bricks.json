@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "minecraft:end_stone_bricks",
+    "i": "#c:dyes/yellow"
+  },
+  "pattern": [
+    "bbb",
+    "bib",
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:yellow_end_stone_bricks",
+    "count": 8
+  },
+  "show_notification": true
+}

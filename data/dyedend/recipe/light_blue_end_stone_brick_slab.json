@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "minecraft:end_stone_brick_slab",
+    "i": "#c:dyes/light_blue"
+  },
+  "pattern": [
+    "bbb",
+    "bib",
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:light_blue_end_stone_brick_slab",
+    "count": 8
+  },
+  "show_notification": true
+}

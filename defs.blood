@@ -1,0 +1,81 @@
+namespace dyedend
+
+// End stone bricks in the sixteen dye colours, each with stairs, a slab and a wall.
+
+/// Namespace of the content, which is upstream's mod id.
+pub const NS: str = "dyedend"
+
+/// The sixteen colours, in upstream's order.
+pub fn colours() -> [str; 16] {
+    ["white", "light_gray", "gray", "black", "brown", "red", "orange", "yellow",
+        "lime", "green", "cyan", "light_blue", "blue", "purple", "magenta", "pink"]
+}
+
+/// Vanilla map colour of each, as `0xAARRGGBB`. White is upstream's quartz.
+priv fn map_colours() -> [u32; 16] {
+    [0xFFFFFCF5u32, 0xFF999999u32, 0xFF4C4C4Cu32, 0xFF191919u32, 0xFF664C33u32, 0xFF993333u32,
+        0xFFD87F33u32, 0xFFE5E533u32, 0xFF7FCC19u32, 0xFF667F33u32, 0xFF4C7F99u32, 0xFF6699D8u32,
+        0xFF334CB2u32, 0xFF7F3FB2u32, 0xFFB24CD8u32, 0xFFF27FA5u32]
+}
+
+/// Ends of the four paths of a colour: bricks, stairs, slab and wall.
+pub fn shapes() -> [str; 4] { ["end_stone_bricks", "end_stone_brick_stairs", "end_stone_brick_slab", "end_stone_brick_wall"] }
+
+priv fn item_def() -> content.ItemDef {
+    content.ItemDef {
+        id_hash: 0u64, name_off: 0u32, name_len: 0u32, max_stack: 64u16, durability: 0u32,
+        rarity: content.RARITY_COMMON, category: content.ITEM_BLOCK_ITEM, attack_dmg: 0.0f32,
+        attack_speed: 0.0f32, mining_speed: 1.0f32, harvest_tier: 0u8, enchantability: 0u16,
+        armor_slot: content.ARMOR_NONE, armor_pts: 0.0f32, toughness: 0.0f32, knockback_res: 0.0f32,
+        energy_cap: 0u64, nutrition: 0u16, saturation: 0.0f32, flags: 0u32, block_id: 0u32, model_id: 0u32,
+        tab_id: 0u32
+    }
+}
+
+/// Upstream's order in the coloured blocks tab: all bricks, then all stairs, slabs and walls.
+/// The vanilla blocks upstream puts in front of each row are not ours to add.
+priv fn add_block(mut pack: content.ContentPackBuilder, path: str, map: u32, after: str) {
+    let def: content.BlockDef = content.BlockDef {
+        id_hash: 0u64, name_off: 0u32, name_len: 0u32, hardness: 3.0f32, blast_res: 9.0f32, light_level: 0u8,
+        min_tool_tier: content.TOOL_TIER_WOOD, tool_kind_mask: content.TOOL_PICKAXE,
+        render_layer: content.RENDER_SOLID, flags: content.BLK_REQUIRES_TOOL, state_bits: 0u16,
+        model_id: 0u32, loot_table_id: 0u32, map_color: map
+    }
+    pack.add_block_spec(NS, path, def.sound(.Stone))
+    let ex: content.BlockExtras = content.block_extras_default()
+    assert ex.set_instrument(content.NOTE_INSTRUMENT_BASEDRUM)
+    assert pack.set_block_extras(NS, path, ex)
+    pack.add_item_in_tab(NS, path, item_def(), "minecraft", "colored_blocks")
+    assert pack.add_item_tab_placement(NS, path, "minecraft", "colored_blocks", after)
+}
+
+/// Registers the 64 blocks and their items.
+pub fn register_content(mut pack: content.ContentPackBuilder) {
+    let tab: content.CreativeTabDef = content.CreativeTabDef {
+        id_hash: 0u64, name_off: 0u32, name_len: 0u32, title_off: 0u32, title_len: 0u32,
+        icon_item_id: content.CREATIVE_TAB_ICON_NONE, sort_order: 0u16, flags: 0u16
+    }
+    pack.add_creative_tab("minecraft", "colored_blocks", "", tab)
+    let after: str = "minecraft:pink_concrete_powder"
+    let shape_names: [str; 4] = shapes()
+    let names: [str; 16] = colours()
+    let maps: [u32; 16] = map_colours()
+    for s in 0u64..4u64 {
+        for c in 0u64..16u64 {
+            let path: str = "${names[c]}_${shape_names[s]}"
+            add_block(mut pack, path, maps[c], after)
+            let bricks: str = "${names[c]}_end_stone_bricks"
+            if s == 0u64 {
+                // Stairs need no model here: they take the texture of their bricks.
+                assert pack.set_block_model(NS, path, "minecraft:block/cube_all", [("all", "$NS:block/$bricks")])
+            } else if s == 1u64 {
+                assert pack.set_block_base(NS, path, content.BlockBase.stairs("$NS:$bricks"))
+            } else if s == 2u64 {
+                assert pack.set_block_base(NS, path, .Slab)
+            } else {
+                assert pack.set_block_base(NS, path, .Wall)
+            }
+            after = "$NS:$path"
+        }
+    }
+}

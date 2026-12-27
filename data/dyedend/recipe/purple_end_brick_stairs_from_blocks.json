@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "dyedend:purple_end_stone_bricks"
+  },
+  "pattern": [
+    "b  ",
+    "bb ",
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:purple_end_stone_brick_stairs",
+    "count": 4
+  },
+  "show_notification": true
+}

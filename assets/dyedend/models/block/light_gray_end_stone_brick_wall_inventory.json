@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "dyedend:block/light_gray_end_stone_bricks"
+  }
+}

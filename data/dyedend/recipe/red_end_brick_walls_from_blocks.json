@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "dyedend:red_end_stone_bricks"
+  },
+  "pattern": [
+    "bbb",
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:red_end_stone_brick_wall",
+    "count": 6
+  },
+  "show_notification": true
+}

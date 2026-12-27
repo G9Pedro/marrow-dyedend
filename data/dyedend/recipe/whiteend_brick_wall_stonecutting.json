@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "dyedend:white_end_stone_bricks",
+  "result": {
+    "id": "dyedend:white_end_stone_brick_wall"
+  }
+}

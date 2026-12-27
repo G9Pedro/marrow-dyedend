@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "dyedend:block/light_gray_end_stone_bricks",
+    "side": "dyedend:block/light_gray_end_stone_bricks",
+    "top": "dyedend:block/light_gray_end_stone_bricks"
+  }
+}

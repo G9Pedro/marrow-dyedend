@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "dyedend:red_end_stone_bricks",
+  "result": {
+    "id": "dyedend:red_end_stone_brick_stairs"
+  }
+}

@@ -1,0 +1,24 @@
+namespace dyedend
+
+test "upstream's 64 blocks with their items, shapes and tab places" {
+    let b: content.ContentPackBuilder = content.ContentPackBuilder.new()
+    register_content(mut b)
+    let .Ok(raw) = content.ContentPackBuilder.finish_checked(move b) else { assert false; return }
+    let r: [u8] = raw.view_of()
+    let .Ok(view) = content.ContentPackView.open(r) else { assert false; return }
+    assert view.count(content.TBL_BLOCK) == 64u32
+    assert view.count(content.TBL_ITEM) == 64u32
+    assert view.block_base_count() == 48u32
+    assert view.block_extras_count() == 64u32
+    assert view.item_tab_placement_count() == 64u32
+    let shape_names: [str; 4] = shapes()
+    let names: [str; 16] = colours()
+    for c in 0u64..16u64 {
+        for s in 0u64..4u64 {
+            let path: str = "${names[c]}_${shape_names[s]}"
+            let .Some(block) = content.find_block(r, content.id_hash(NS, path)) else { assert false; return }
+            assert block.hardness == 3.0f32 && block.blast_res == 9.0f32
+            assert content.find_item(r, content.id_hash(NS, path)).is_some()
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "dyedend:light_gray_end_stone_bricks"
+  },
+  "pattern": [
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:light_gray_end_stone_brick_slab",
+    "count": 6
+  },
+  "show_notification": true
+}

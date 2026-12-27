@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "dyedend:light_blue_end_stone_bricks",
+  "result": {
+    "id": "dyedend:light_blue_end_stone_brick_slab",
+    "count": 2
+  }
+}

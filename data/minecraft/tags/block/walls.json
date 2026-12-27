@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "dyedend:white_end_stone_brick_wall",
+    "dyedend:light_gray_end_stone_brick_wall",
+    "dyedend:gray_end_stone_brick_wall",
+    "dyedend:black_end_stone_brick_wall",
+    "dyedend:brown_end_stone_brick_wall",
+    "dyedend:red_end_stone_brick_wall",
+    "dyedend:orange_end_stone_brick_wall",
+    "dyedend:yellow_end_stone_brick_wall",
+    "dyedend:lime_end_stone_brick_wall",
+    "dyedend:green_end_stone_brick_wall",
+    "dyedend:cyan_end_stone_brick_wall",
+    "dyedend:light_blue_end_stone_brick_wall",
+    "dyedend:blue_end_stone_brick_wall",
+    "dyedend:purple_end_stone_brick_wall",
+    "dyedend:magenta_end_stone_brick_wall",
+    "dyedend:pink_end_stone_brick_wall"
+  ]
+}

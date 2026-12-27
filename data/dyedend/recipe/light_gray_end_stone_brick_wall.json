@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "b": "minecraft:end_stone_brick_wall",
+    "i": "#c:dyes/light_gray"
+  },
+  "pattern": [
+    "bbb",
+    "bib",
+    "bbb"
+  ],
+  "result": {
+    "id": "dyedend:light_gray_end_stone_brick_wall",
+    "count": 8
+  },
+  "show_notification": true
+}

@@ -1,0 +1,8 @@
+Package {
+    name: "dyedend"
+    caps: []
+    unloaded: ["marrow.blood"]
+    deps: [
+        Dep { name: "content", caps: [] },
+    ]
+}

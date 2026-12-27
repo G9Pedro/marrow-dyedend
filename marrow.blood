@@ -1,0 +1,21 @@
+// Unofficial Marrow port of Dyed End (MIT).
+// Not made by, endorsed by, or affiliated with the upstream author.
+Mod {
+    id: "dyedend"
+    name: "Dyed End (Unofficial Marrow Port)"
+    version: "0.0.1"
+    description: "End stone bricks, stairs, slabs and walls in sixteen colours. Unofficial Marrow port of Dyed End."
+    side: .Both
+    sdk: "^0.3.18"
+    mc: ["26.4.1"]
+    license: "MIT"
+    authors: ["G9Pedro", "StarWithRockDots (upstream)"]
+    icon: "assets/dyedend/icon.png"
+    repo: "https://github.com/G9Pedro/marrow-dyedend"
+    homepage: "https://github.com/G9Pedro/marrow-dyedend"
+    issues: "https://github.com/G9Pedro/marrow-dyedend/issues"
+    include_c_tags: true
+    caps: []
+    hooks: []
+    deps: []
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/template_wall_side",
+  "textures": {
+    "wall": "dyedend:block/brown_end_stone_bricks"
+  }
+}
